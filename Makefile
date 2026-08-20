@@ -26,7 +26,7 @@ message.xsd : model.cmf
 json:	message.xsd $(JSON_FILES)
 
 examples/%.json: examples/%.xml model.cmf
-	$(NT) x2j -f model.cmf $<
+	$(NT) x2j -c -f -o $@ model.cmf $<
 
 clean:
 	rm -rf message.json message.xsd model.cmf model.ttl examples/*.json
