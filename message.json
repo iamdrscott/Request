@@ -5,43 +5,103 @@
   "properties": {
     "msg:ItemConditionCode": {
       "description": "A condition of an item.",
-      "$ref": "#/definitions/msg:ItemConditionCodeType"
+      "oneOf": [
+        { "$ref": "#/definitions/msg:ItemConditionCodeType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/msg:ItemConditionCodeType" }
+        }
+      ]
     },
     "msg:Request": {
       "description": "A request for one or more items.",
-      "$ref": "#/definitions/msg:RequestType"
+      "oneOf": [
+        { "$ref": "#/definitions/msg:RequestType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/msg:RequestType" }
+        }
+      ]
     },
     "msg:RequestedItem": {
       "description": "A request for a specified quantity of an item.",
-      "$ref": "#/definitions/nc:ItemType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:ItemType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:ItemType" }
+        }
+      ]
     },
     "msg:RequestID": {
       "description": "An identifier for a request.",
-      "$ref": "#/definitions/xs:token"
+      "oneOf": [
+        { "$ref": "#/definitions/xs:token" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/xs:token" }
+        }
+      ]
     },
     "nc:CommentText": {
       "description": "A comment, note, or remark providing additional information.",
-      "$ref": "#/definitions/nc:TextType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:TextType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:TextType" }
+        }
+      ]
     },
     "nc:ItemConditionText": {
       "description": "A state or appearance of an item.",
-      "$ref": "#/definitions/nc:TextType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:TextType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:TextType" }
+        }
+      ]
     },
     "nc:ItemName": {
       "description": "A name of an item.",
-      "$ref": "#/definitions/nc:TextType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:TextType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:TextType" }
+        }
+      ]
     },
     "nc:ItemQuantity": {
       "description": "A count of the individual units which make up an item.",
-      "$ref": "#/definitions/nc:QuantityType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:QuantityType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:QuantityType" }
+        }
+      ]
     },
     "nc:QuantityLiteral": {
       "description": "A data type for a count or tally.",
-      "$ref": "#/definitions/nc:NumericType"
+      "oneOf": [
+        { "$ref": "#/definitions/nc:NumericType" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/nc:NumericType" }
+        }
+      ]
     },
     "nc:quantityUnitText": {
       "description": "A unit of counting or tallying for a quantity.",
-      "$ref": "#/definitions/xs:string"
+      "oneOf": [
+        { "$ref": "#/definitions/xs:string" },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/xs:string" }
+        }
+      ]
     },
     "@context": {
       "anyOf": [
@@ -65,22 +125,22 @@
           "minItems": 1
         }
       },
-      "required": [ "msg:RequestID", "msg:RequestedItem" ],
+      "required": [ "msg:RequestedItem", "msg:RequestID" ],
       "additionalProperties": false
     },
     "nc:ItemType": {
       "description": "A data type for an article or thing.",
       "type": "object",
       "properties": {
-        "msg:ItemConditionCode": {
-          "description": "A condition of an item.",
-          "type": "array",
-          "items": { "$ref": "#/definitions/msg:ItemConditionCodeType" }
-        },
         "nc:ItemConditionText": {
           "description": "A state or appearance of an item.",
           "type": "array",
           "items": { "$ref": "#/definitions/nc:TextType" }
+        },
+        "msg:ItemConditionCode": {
+          "description": "A condition of an item.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/msg:ItemConditionCodeType" }
         },
         "nc:ItemName": {
           "description": "A name of an item.",
@@ -125,11 +185,14 @@
       "description": "A data type for a character string.",
       "$ref": "#/definitions/xs:string"
     },
-    "xs:decimal": { "type": "number" },
+    "xs:decimal": {
+      "type": "number",
+      "format": "decimal"
+    },
     "xs:string": { "type": "string" },
     "xs:token": {
       "type": "string",
-      "pattern": "^(?! )[\\S ]*(?<! )$"
+      "pattern": "^(?:$|\\S+(?: \\S+)*)$"
     }
   }
 }

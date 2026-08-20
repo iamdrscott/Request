@@ -1,0 +1,11 @@
+{
+  "msg:Request": {
+    "msg:RequestID": "REQ23",
+    "msg:RequestedItem": [
+      {
+        "nc:ItemName": "Wrench",
+        "nc:ItemQuantity": { "nc:QuantityLiteral": 1 }
+      }
+    ]
+  }
+}

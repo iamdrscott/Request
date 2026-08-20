@@ -3,14 +3,12 @@
     "msg:RequestID": "REQ22",
     "msg:RequestedItem": [
       {
-        "msg:ItemConditionCode": "NEW",
+        "msg:ItemConditionCode": [ "NEW" ],
         "nc:ItemName": "Wrench",
-        "nc:ItemQuantity": {
-          "nc:QuantityLiteral": 10
-        }
+        "nc:ItemQuantity": { "nc:QuantityLiteral": 10 }
       },
       {
-        "nc:ItemConditionText": "Don\u0027t care whatever you  have",
+        "nc:ItemConditionText": [ "Don't care whatever you have" ],
         "nc:ItemName": "Bolt",
         "nc:ItemQuantity": {
           "nc:quantityUnitText": "dozen",
@@ -18,5 +16,9 @@
         }
       }
     ]
+  },
+  "@context": {
+    "msg": "http://example.com/ReqRes/1.0/",
+    "nc": "https://docs.oasis-open.org/niemopen/ns/model/niem-core/6.0/"
   }
 }

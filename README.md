@@ -10,6 +10,7 @@ This is a very, very simple NIEM 6.0 message specification.  It is much like the
 * *message.xsd:* A simplified message schema for validating Request messages in XML format
 * *message.json:* A JSON Schema file for validating Request messages in JSON format
 * *examples:* Sample messages in XML and JSON format; *msg1.xml* is equivalent to *msg1.json*, etc.
+* *tests:* Deliberately-invalid sample messages used by `make test`
 
 ## NIEM 6 features illustrated
 
@@ -26,6 +27,19 @@ This message specification can be used to demonstrate two open-source developer 
 `make clean` removes everything except the XSD model representation and the XML message examples.
 
 `make all` uses CMFTool and NIEMTran to generate everything else.  In a tool demonstration, you can do the same thing, one command at a time.
+
+## Tests
+
+`make test` checks the message specification end to end:
+
+* *test-schema:* the schema documents are well-formed XML
+* *test-xml:* the XML examples validate against both the model schema and the message schema
+* *test-json:* the JSON examples validate against *message.json*
+* *test-invalid:* the deliberately-broken messages in *tests/invalid* are rejected
+* *test-fresh:* the committed generated artifacts match what the current tools generate
+* *test-roundtrip:* each example round-trips XML → JSON → XML → JSON without change, and the round-tripped XML still validates
+
+Requirements: CMFTool and NIEMTran 1.1-alpha.7 or later, and `xmllint` (libxml2).  The JSON checks also need `check-jsonschema`; if it is not installed they are reported as SKIPPED (set `JV` to substitute another JSON Schema validator).
 
 
 
