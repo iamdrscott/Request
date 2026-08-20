@@ -1,0 +1,16 @@
+{
+  "msg:Request": {
+    "msg:RequestID": "REQ23",
+    "msg:RequestedItem": [
+      {
+        "msg:ItemConditionCode": [ "REFURBISHED" ],
+        "nc:ItemName": "Wrench",
+        "nc:ItemQuantity": { "nc:QuantityLiteral": 1 }
+      }
+    ]
+  },
+  "@context": {
+    "msg": "http://example.com/ReqRes/1.0/",
+    "nc": "https://docs.oasis-open.org/niemopen/ns/model/niem-core/6.0/"
+  }
+}
